@@ -1,0 +1,23 @@
+# SSSS_PLUGIN — Architecture
+
+> **Project Prefix**: `SSSS_PLUGIN`
+> **Kanban State**: In Progress
+> **Author**: Codex
+> **Date**: 2026-11-05
+> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, new owner repository)
+
+The canonical package is the sole authority for the skill, project generation, registry composition, document validation and conformance (S-R1–S-R4). A pinned generated scaffold inventory includes every file produced by the canonical generator, including dotfiles. Build and package checks compare the inventory to that generator. Template files live under the selected brain's `scaffolds/ssss/` and carry an integrity receipt. They are installation assets outside the live memory vault.
+
+The standalone capability exposes canonical scaffold generation and validation with explicit inputs. Total Recall's required-plugin host verifies the package and invokes a declared synchronous installation module from its trusted scaffold bundle. The module owns source completeness, managed template installation, skill updates and diagnostics. An existing skill wrapper stays in place. Managed core updates and scaffold publication use staging. Invalid, unmanaged or redirected paths fail before an asset replacement. The hook returns structured verdicts and is called for global and project brains by existing initialization and update paths. Startup and doctor run the inspect side. Scheduled skill maintenance remains an existing host lifecycle and delegates SSSS enrollment behavior to the owner.
+
+The CLI runs operations with typed arguments and distinct read/write effects. Validator output excludes document bodies. The lock verdict comes from the canonical registry implementation. Conformance runs the canonical executable with a bound, catches process failures and keeps its own evidence separate from installed-host or plugin-specific validation. The card uses the authenticated command bridge and selects the current repository by default. No persistent state beyond installed source artifacts and existing skill metadata is necessary.
+
+The plugin package pins the same SSSS release used by core. Core's memory engine remains directly bound to that package and its existing locked registry. The packed-source gate checks required owner artifacts and the canonical dependency. Private repository creation is independent of source push. Core's plugin creator chooses a single origin assignment before remote creation (S-R6).
+
+## SSSS required installation and CLI acceptance — 2026-11-05
+
+Use the canonical package as the authority for the engine, registry, portable core and scaffold receipts. Keep owner staging and host-required lifecycle idempotent. Upgrade and portable maintenance must select the same artifact and managed files. Verification compares source, packed artifacts and installed global/project paths independently.
+
+Treat the scaffold as a generated install asset. The host updater excludes its managed tree from dependency discovery. The owner recognizes the former npm pin rewrite only if reversing that change recovers the recorded package hash and other receipt entries match. A staged replacement retains the former directory and refuses unmanaged files. Portable enrollment retains its consent and targeting while the installed owner selects the packaged portable core as the content source.
+
+The CLI requests the host's canonical required-installation paths when available. Older hosts keep their existing explicit scope. The owner continues to check the resolved directories, asset paths and receipts.

@@ -1,0 +1,24 @@
+# SSSS_PLUGIN — Development Plan
+
+> **Project Prefix**: `SSSS_PLUGIN`
+> **Kanban State**: In Progress
+> **Author**: Codex
+> **Date**: 2026-11-05
+> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, new owner repository)
+
+1. Implement the canonical capability and complete scaffold inventory. Test generated assets against the pinned upstream generator and exercise the generated project's conformance.
+2. Implement the installation module. Verify source closure, scope destinations, preserve overlays and atomically publish managed assets. Add explicit repair for missing managed files.
+3. Wire generic core lifecycle, upgrade, diagnostics and package validation. Remove the old per-skill init branch and SSSS-specific portable maintenance from core. Reuse the standalone scaffold and validator from the core entry points that need them.
+4. Fix duplicate origin setup in plugin creation. Keep existing local origin semantics and make GitHub creation independent of adding that remote.
+5. Hand-author the workbench, manifest and CLI docs. Ship through the normal scaffold sync and pins.
+6. Verify clean install, previous installation upgrade, missing components, failed validators, owner/core suites, real pack inventory, browser behavior and affected code quality gates. Record actual results and source identity before completing the tracker.
+
+## SSSS required installation and CLI acceptance — 2026-11-05
+
+1. Reproduce drift in a disposable global/project brain. Trace the first writer between clean init, update, portable maintenance and ordinary scaffold use. Fix the owner/lifecycle source and prove authored overlays are preserved.
+2. Run owner, canonical and affected core suites, then verify pack contents and an isolated clean install plus prior-install upgrade. Inject stale and missing files and verify explicit failure and authorized repair.
+3. Record a fresh shared startup and per-scope CLI pass after the sanctioned rollout. Continue visual acceptance after lifecycle proof.
+
+For SS-B01, prevent consumer discovery of managed assets, bind portable maintenance to the installed package, and stage a narrow repair for previously repinned scaffolds. Verify normal and previously corrupted installation, unrelated edit refusal, overlay preservation and a second pass without further writes.
+
+For SS-B03, reuse host path verification in `status` and `repair`. Verify host provisioning against a real relocated scratch tree, reject unsafe targets, then verify the installed global and project commands on the Mini.
