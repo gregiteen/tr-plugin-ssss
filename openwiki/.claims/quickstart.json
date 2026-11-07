@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3dfff318ec534457c69f46ce9737c958cb98f1ea1dbbd3ef4b752cfdac9c9f79",
+  "claims": [
+    {
+      "id": "claim_f438d2ce57be491a92e1bc80efd79dcd",
+      "statement": "OpenWiki provides structured documentation",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9d8f77821b4d22a1834d2cb505b69d5aa1bbc4fb5f33e2657efce834de0a002e"
+        }
+      ]
+    },
+    {
+      "id": "claim_2372426522a54ac6800dc17b099041f7",
+      "statement": "Pages can be validated",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9d8f77821b4d22a1834d2cb505b69d5aa1bbc4fb5f33e2657efce834de0a002e"
+        }
+      ]
+    },
+    {
+      "id": "claim_67f0d2fa41d144e4801415565f951596",
+      "statement": "New pages can be scaffolded",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9d8f77821b4d22a1834d2cb505b69d5aa1bbc4fb5f33e2657efce834de0a002e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-06T06:30:46.082Z"
+  }
+}

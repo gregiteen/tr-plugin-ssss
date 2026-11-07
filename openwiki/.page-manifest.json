@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "pages": {}
+  "pages": {
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:3dfff318ec534457c69f46ce9737c958cb98f1ea1dbbd3ef4b752cfdac9c9f79",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "642d623b-f649-483f-8b66-4ec55589cf9f",
+      "gitHead": "4674d69449bfd2cce731c3980b2e0b2e28972c29",
+      "sourceFingerprint": "sha256:ba13430f8a0424e0767af6081ff8f7892e9aa50c6096a47da4bbb3694cc5980c"
+    }
+  }
 }
