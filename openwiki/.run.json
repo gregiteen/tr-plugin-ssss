@@ -8,8 +8,8 @@
   "languageChanged": false,
   "requiredRewritePages": [],
   "initialPages": [],
-  "sourceFingerprint": "sha256:f0a3e68157704cb238ccae1e2516d997a4c22af4e097ea8d09fdee63b93d202e",
-  "targetGitHead": "94574533827a3e8c58c241bb69ebf4cfeaa3fb54",
+  "sourceFingerprint": "sha256:ad50dc4ebfc54425ec42b7aae8e89903d2287088689a496c82ebaafca6c20ecd",
+  "targetGitHead": "d0688f1b2fefab98cc924516a4953bb97057e22a",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -28,81 +28,52 @@
   "plan": {
     "pages": [
       {
-        "id": "6bef6859-22a3-4575-ace4-19289ed50f5d",
-        "path": "/openwiki/architecture/overview.md",
-        "title": "Architecture Overview",
-        "purpose": "Describe the high-level architecture and major components of the repository",
+        "id": "475039ae-3193-4312-ac98-340a6bb4807e",
+        "path": "/openwiki/agents/agents.md",
+        "title": "Agents",
+        "purpose": "Document the agents, their capabilities, and how they interact",
         "seedPaths": [
-          "AGENTS.md",
-          "capability/",
-          "runtime/"
-        ],
-        "relatedPages": [
-          "/openwiki/concepts/agents.md",
-          "/openwiki/integrations/cli.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "b391818f-f6c9-4d95-91ad-efe5444958e1",
-        "path": "/openwiki/concepts/agents.md",
-        "title": "Agents Concept",
-        "purpose": "Explain the agents concept and how it is implemented",
-        "seedPaths": [
-          ".agents/",
+          ".agent/skills/",
           "AGENTS.md"
         ],
         "relatedPages": [
           "/openwiki/architecture/overview.md",
-          "/openwiki/workflows/agent_creation.md"
+          "/openwiki/quickstart.md"
         ],
         "instructions": [],
-        "status": "pending"
+        "status": "skipped"
       },
       {
-        "id": "1c0757ac-6186-42e2-9990-f7efa786ae8f",
-        "path": "/openwiki/integrations/cli.md",
-        "title": "CLI Integration",
-        "purpose": "Describe how the CLI integrates with other components",
+        "id": "8fe8276e-72a3-457d-ae2b-2709eb85290f",
+        "path": "/openwiki/architecture/overview.md",
+        "title": "Architecture Overview",
+        "purpose": "Document the high-level architecture and major components of the system",
         "seedPaths": [
+          "capability/",
           "cli.mjs",
           "runtime/"
         ],
         "relatedPages": [
-          "/openwiki/architecture/overview.md",
-          "/openwiki/workflows/cli.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "8a3718af-25a8-42ac-b214-9398fa3d7f9d",
-        "path": "/openwiki/workflows/cli.md",
-        "title": "CLI Workflow",
-        "purpose": "Document the CLI tool usage and workflows",
-        "seedPaths": [
-          "cli.mjs"
-        ],
-        "relatedPages": [
-          "/openwiki/integrations/cli.md",
+          "/openwiki/agents/agents.md",
           "/openwiki/quickstart.md"
         ],
         "instructions": [],
-        "status": "pending"
+        "status": "skipped"
       },
       {
-        "id": "55f62d9d-07f3-4466-9962-3ad68d4dbf16",
+        "id": "d6aad808-bbd0-4131-8e44-9e18f0e8fd7d",
         "path": "/openwiki/quickstart.md",
         "title": "Quickstart Guide",
-        "purpose": "Provide an entry point and navigation map for the OpenWiki",
+        "purpose": "Provide an entrypoint and hierarchical routing for the OpenWiki",
         "seedPaths": [
-          "README.md",
-          "openwiki/index.md"
+          "AGENTS.md",
+          "CLAUDE.md",
+          "INSTRUCTIONS.md",
+          "README.md"
         ],
         "relatedPages": [
-          "/openwiki/architecture/overview.md",
-          "/openwiki/workflows/cli.md"
+          "/openwiki/agents/agents.md",
+          "/openwiki/architecture/overview.md"
         ],
         "instructions": [],
         "status": "pending"
