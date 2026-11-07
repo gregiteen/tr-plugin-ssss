@@ -123,3 +123,152 @@ test('CLI rejects an invalid document and tampered registry despite a launched e
   assert.equal(document.status, 1);
   assert.equal(JSON.parse(document.stdout).valid, false);
 });
+
+/** A complete skill somewhere else, the way an older layout linked one in. */
+function otherSkill(root, name = 'elsewhere') {
+  const brainDir = path.join(root, name, 'skills', 'total-recall');
+  installation.ensureInstallation({ brainDir });
+  return path.join(root, name, 'skills', 'ssss');
+}
+
+function linkAt(root, target, name = 'skills') {
+  const link = path.join(root, name, 'ssss');
+  fs.mkdirSync(path.dirname(link), { recursive: true });
+  fs.symlinkSync(target, link, 'dir');
+  return link;
+}
+
+const snapshot = dir => Object.fromEntries(fs.readdirSync(dir, { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile())
+  .map(entry => { const file = path.join(entry.parentPath, entry.name); return [file, fs.readFileSync(file, 'utf8')]; }));
+
+for (const repair of [false, true]) {
+  const how = repair ? 'repair' : 'update';
+
+  test(`${how} replaces a stale global link with a real folder and leaves its target alone`, t => {
+    const root = workspace(t);
+    const old = otherSkill(root);
+    fs.appendFileSync(path.join(old, 'core/SKILL.md'), '\nAn older core.\n');
+    fs.appendFileSync(path.join(old, 'SKILL.md'), '\nRepository-specific guidance.\n');
+    const before = snapshot(old);
+    const link = linkAt(root, old);
+    const brainDir = path.join(root, 'skills', 'total-recall');
+    const harness = path.join(root, 'harness', 'ssss');
+    fs.mkdirSync(path.dirname(harness), { recursive: true });
+    fs.symlinkSync(link, harness, 'dir');
+
+    const report = installation.ensureInstallation({ brainDir, sharedBrainDir: brainDir, repair });
+
+    assert.equal(report.ok, true);
+    assert.deepEqual(report.replacedLink, { path: link, target: old });
+    assert.equal(fs.lstatSync(link).isDirectory(), true, 'a real folder now');
+    assert.deepEqual(snapshot(old), before, 'nothing was written through the link');
+    assert.match(fs.readFileSync(path.join(link, 'SKILL.md'), 'utf8'), /Repository-specific guidance/);
+    assert.doesNotMatch(fs.readFileSync(path.join(link, 'core/SKILL.md'), 'utf8'), /An older core/);
+    assert.ok(fs.existsSync(path.join(harness, 'core/SKILL.md')), 'a harness link to it still resolves');
+
+    const again = installation.ensureInstallation({ brainDir, sharedBrainDir: brainDir, repair });
+    assert.equal(again.ok, true);
+    assert.equal(again.replacedLink, undefined, 'a second run has nothing to do');
+  });
+
+  test(`${how} replaces a dangling link`, t => {
+    const root = workspace(t);
+    const link = linkAt(root, path.join(root, 'gone'));
+    const brainDir = path.join(root, 'skills', 'total-recall');
+    const report = installation.ensureInstallation({ brainDir, sharedBrainDir: brainDir, repair });
+    assert.equal(report.ok, true);
+    assert.equal(fs.lstatSync(link).isDirectory(), true);
+    assert.equal(report.replacedLink.target, path.join(root, 'gone'));
+  });
+
+  test(`${how} replaces a link to another skill without taking its wrapper`, t => {
+    const root = workspace(t);
+    const other = path.join(root, 'other');
+    fs.mkdirSync(other);
+    fs.writeFileSync(path.join(other, 'SKILL.md'), '---\nname: other\n---\nNot this skill.\n');
+    const link = linkAt(root, other);
+    const brainDir = path.join(root, 'skills', 'total-recall');
+    assert.equal(installation.ensureInstallation({ brainDir, sharedBrainDir: brainDir, repair }).ok, true);
+    assert.equal(fs.lstatSync(link).isDirectory(), true);
+    assert.doesNotMatch(fs.readFileSync(path.join(link, 'SKILL.md'), 'utf8'), /Not this skill/);
+    assert.equal(fs.readFileSync(path.join(other, 'SKILL.md'), 'utf8'), '---\nname: other\n---\nNot this skill.\n');
+  });
+
+  test(`${how} leaves a link to a complete, current skill in place`, t => {
+    const root = workspace(t);
+    const current = otherSkill(root);
+    const link = linkAt(root, current);
+    const brainDir = path.join(root, 'skills', 'total-recall');
+    const report = installation.ensureInstallation({ brainDir, sharedBrainDir: brainDir, repair });
+    assert.equal(report.ok, true);
+    assert.equal(report.replacedLink, undefined);
+    assert.equal(fs.lstatSync(link).isSymbolicLink(), true, 'like a linked plugin, it is its owner\'s');
+  });
+
+  test(`${how} keeps a project's link to the shared skill and reports a stale shared skill`, t => {
+    const root = workspace(t);
+    const sharedBrainDir = path.join(root, 'home', 'skills', 'total-recall');
+    installation.ensureInstallation({ brainDir: sharedBrainDir, sharedBrainDir });
+    const shared = path.join(root, 'home', 'skills', 'ssss');
+    const link = linkAt(root, shared, 'project');
+    const brainDir = path.join(root, 'project', 'total-recall');
+
+    assert.equal(installation.ensureInstallation({ brainDir, sharedBrainDir, repair }).ok, true);
+    assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+
+    fs.appendFileSync(path.join(shared, 'core/SKILL.md'), '\nStale.\n');
+    const before = snapshot(shared);
+    assert.throws(() => installation.ensureInstallation({ brainDir, sharedBrainDir, repair }), /portable core is stale/);
+    assert.equal(fs.lstatSync(link).isSymbolicLink(), true, 'the project does not take a private copy');
+    assert.deepEqual(snapshot(shared), before);
+  });
+
+  test(`${how} sees the shared skill through a linked parent folder`, t => {
+    const root = workspace(t);
+    const realHome = path.join(root, 'real-home');
+    const realBrain = path.join(realHome, 'skills', 'total-recall');
+    installation.ensureInstallation({ brainDir: realBrain, sharedBrainDir: realBrain });
+    const linkedHome = path.join(root, 'linked-home');
+    fs.symlinkSync(realHome, linkedHome, 'dir');
+    const sharedBrainDir = path.join(linkedHome, 'skills', 'total-recall');
+    const link = linkAt(root, path.join(realHome, 'skills', 'ssss'), 'project');
+    const brainDir = path.join(root, 'project', 'total-recall');
+    fs.appendFileSync(path.join(realHome, 'skills', 'ssss', 'core/SKILL.md'), '\nStale.\n');
+    assert.throws(() => installation.ensureInstallation({ brainDir, sharedBrainDir, repair }), /portable core is stale/);
+    assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+  });
+
+  test(`${how} treats a link at the shared location itself as replaceable, through a linked parent too`, t => {
+    const root = workspace(t);
+    const old = otherSkill(root);
+    fs.appendFileSync(path.join(old, 'core/SKILL.md'), '\nAn older core.\n');
+    const realHome = path.join(root, 'real-home');
+    const link = linkAt(root, old, 'real-home/skills');
+    const linkedHome = path.join(root, 'linked-home');
+    fs.symlinkSync(realHome, linkedHome, 'dir');
+    const report = installation.ensureInstallation({
+      brainDir: path.join(realHome, 'skills', 'total-recall'),
+      sharedBrainDir: path.join(linkedHome, 'skills', 'total-recall'),
+      repair,
+    });
+    assert.equal(report.ok, true);
+    assert.equal(fs.lstatSync(link).isDirectory(), true);
+  });
+}
+
+test('status reports a stale or dangling link as a problem and changes nothing', t => {
+  const root = workspace(t);
+  const old = otherSkill(root);
+  fs.appendFileSync(path.join(old, 'core/SKILL.md'), '\nAn older core.\n');
+  const link = linkAt(root, old);
+  const brainDir = path.join(root, 'skills', 'total-recall');
+  const stale = installation.inspectInstallation({ brainDir, sharedBrainDir: brainDir });
+  assert.equal(stale.skill.ok, false);
+  assert.match(stale.skill.error, /stale/);
+  assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+  fs.rmSync(link);
+  fs.symlinkSync(path.join(root, 'gone'), link, 'dir');
+  assert.equal(installation.inspectInstallation({ brainDir, sharedBrainDir: brainDir }).skill.ok, false);
+  assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+});

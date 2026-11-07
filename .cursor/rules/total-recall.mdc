@@ -621,6 +621,12 @@ Reading the mandatory Total Recall and SSSS skills is enforced by the fail-close
 
 ---
 
+### Total Recall Deploy becomes a turnkey commercial plugin: Railway or Render-style deploys with... [invariants-78c1dd32]
+
+Total Recall Deploy becomes a turnkey commercial plugin: Railway or Render-style deploys with far less setup than a cloud host, on DigitalOcean at DigitalOcean's prices with no markup, branded Total Recall Deploy with the vendor unnamed. Greg, 2026-11-05.
+
+---
+
 ### Latency claims for authenticated endpoints must be measured through the authenticated path (npm... [invariants-80fa1905]
 
 Latency claims for authenticated endpoints must be measured through the authenticated path (npm run jsn -- <cmd> for JSN). An unauthenticated curl returning 401 in ~0.1s measures nothing and must never be reported as the endpoint's latency. Verified 2026-10-29: 'public /api/jsn/today 11.06s' was a 401, while the real authenticated call is 2.2-3.0s.

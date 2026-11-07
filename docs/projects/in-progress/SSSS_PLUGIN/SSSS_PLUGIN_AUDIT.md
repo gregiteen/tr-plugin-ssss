@@ -107,3 +107,12 @@ The Mini's installed `ssss` package now has a bundled install receipt. At 22:57 
 ### SS-B03 shared skills relocation
 
 After the host relocated its global skills directory, project provisioning failed on the logical home link even though the required files passed inspection. Use the host's verified installation paths in the owner CLI, and keep the managed-directory and managed-file guards. The host verification uses the filesystem link and ownership contracts. [Node.js file system API](https://nodejs.org/api/fs.html)
+
+## Symlinked skill refused by update and repair — 2026-11-06
+
+`skillRootFor` in `runtime/installation.cjs` throws on any symlinked skill that does not lead to the shared install. `installSkill` calls the same function, so `ssss repair` fails with the error it exists to fix, and `update` exits 1. The MacBook's June layout hit this in the 3.43.0 rollout and was repaired by hand. Any install with that layout fails the same way.
+
+Two further faults in the same function. In the global case the link is the shared location, so "does it lead to the shared skill" cannot be the test: the link has to be compared as an entry, with only its folders resolved. And the comparison resolves one side only, so a shared skill reached through a linked parent folder reads as outside.
+
+Required: a link leading to a complete, current skill is left alone, like a linked plugin. A dangling or stale link is replaced by a real managed folder, with the link's target untouched and any `ssss` wrapper carried over. A project's link to the shared skill stays a link, and if the shared skill is stale it fails explicitly, because the shared install is repaired where it lives. The result reports any replaced link.
+

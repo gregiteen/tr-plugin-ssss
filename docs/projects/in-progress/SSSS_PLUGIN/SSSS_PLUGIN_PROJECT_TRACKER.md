@@ -37,6 +37,12 @@
 - [/] SS-B01. Stop the updater from treating the managed scaffold as a consumer and use the installed package for portable maintenance. Prove scoped recovery of the observed rewrite and rejection of unrelated edits, then recheck startup and status.
 - [ ] SS-B02. Reconcile owner source, packed artifact, host bundle and installed directory identity. Finish negative CLI cases, authored overlay preservation and upgrade/repair proof before card acceptance.
 
+## Symlinked skill repair — 2026-11-06
+
+- [x] Failing tests for a stale, dangling, foreign, current and shared link, through both `update` and `repair`.
+- [x] Fix `runtime/installation.cjs`, version 0.1.2.
+- [ ] Ship in Total Recall 3.43.1 and verify the MacBook layout.
+
 ## Action Log
 
 | Timestamp (UTC) | Agent | Action | Result | Evidence |
@@ -50,3 +56,4 @@
 | 2026-11-05T23:05Z | Codex | Traced and planned the managed asset repair | Automatic dependency discovery repinned the scaffold, and portable maintenance used a different skill source. | SS-B01 writer trace and `total-recall update --status --json` |
 | 2026-11-06T00:00Z | Codex | Record SS-B03 before editing the owner CLI | Reproduced the failure after the host relocated the shared skills directory. Host fixture passed safe relocation and unsafe target denial. The actual project brain now provisions. | `brain ensure`, host relocation and required installation specs |
 | 2026-11-06T00:06Z | Codex | Verify managed repair, provisioned owner project and global scope | Owner 7/7 and the related host batch 17/17. Actual global `ssss repair` and owner project `ssss status` both pass, each with 11 skill and 10 scaffold files. The prior repinned scaffold is retained by the recovery receipt. | `npm test`, `total-recall ssss repair --scope global --json`, `total-recall ssss status --scope project --json` |
+- `2026-11-07T03:24Z` — Claude Opus 5.5, Mac mini. Greg approved 3.43.1. Audited the symlinked skill failure. See the 2026-11-06 audit section.
