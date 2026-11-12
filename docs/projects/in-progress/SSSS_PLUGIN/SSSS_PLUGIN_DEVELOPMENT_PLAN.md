@@ -22,3 +22,15 @@
 For SS-B01, prevent consumer discovery of managed assets, bind portable maintenance to the installed package, and stage a narrow repair for previously repinned scaffolds. Verify normal and previously corrupted installation, unrelated edit refusal, overlay preservation and a second pass without further writes.
 
 For SS-B03, reuse host path verification in `status` and `repair`. Verify host provisioning against a real relocated scratch tree, reject unsafe targets, then verify the installed global and project commands on the Mini.
+
+## Native Home and SSSS UI blocks — 2026-11-08
+
+1. SH-01. Write root `DESIGN.md` with frontmatter tokens and named components (SS-R13).
+2. SH-02. Hand-author `ui/home.js` as the native Home panel (SS-R11).
+3. SH-03. Hand-author one block per operation in `ui/chunks/`, binding only the audited fields (SS-R12).
+4. SH-04. Update the manifest (`ui.home`, `ui.design_tokens`, the `home` element, `auth`) and the package `files` (SS-R13, SS-R14).
+5. SH-05. Add owner tests for the chunk contract, manifest wiring and design frontmatter.
+6. SH-06. On the Mac mini: `npm test`, `total-recall plugin chunks validate` for each block, `total-recall plugin chunks coverage --plugin ssss --json`, and a rendered Home check in an isolated preview. Delete the superseded `ui/DESIGN.md`.
+7. SH-07. Remove the card registration and unused module, update the Home contract test, and verify the owner tests, candidate recorder, and offline package.
+8. SH-08. Replace form submission with explicit click and keyboard actions. Preserve structured negative verdicts and test the panel boundary.
+9. SH-09. Add the document-diagnostics and registry-preflight blocks. Validate coverage and package inclusion. Verify installed command receipts against a disposable workspace.

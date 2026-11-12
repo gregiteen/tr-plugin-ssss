@@ -21,3 +21,15 @@ Use the canonical package as the authority for the engine, registry, portable co
 Treat the scaffold as a generated install asset. The host updater excludes its managed tree from dependency discovery. The owner recognizes the former npm pin rewrite only if reversing that change recovers the recorded package hash and other receipt entries match. A staged replacement retains the former directory and refuses unmanaged files. Portable enrollment retains its consent and targeting while the installed owner selects the packaged portable core as the content source.
 
 The CLI requests the host's canonical required-installation paths when available. Older hosts keep their existing explicit scope. The owner continues to check the resolved directories, asset paths and receipts.
+
+## Native Home and SSSS UI blocks — 2026-11-08
+
+`ui/home.js` defines `tr-ssss-home`, declared as element `home` of kind `panel` and named by `ui.home`. It runs every operation through the authenticated bridge `this.host.run(operation, [...args, '--json'])`. Opening the panel runs only the read `status`. Every write (`repair`, `scaffold`) and every slow or input-driven read (`validate`, `registry`, `conformance`) starts from an operator action. Each result is parsed and rendered field by field, as listed in the audit's field table. A missing bridge, an unparsable reply or a reply without a boolean `ok` is shown as unavailable. The native Home takes the retired card's place in the manifest and package.
+
+Root `DESIGN.md` is the single design source. Frontmatter defines the ink, panel, line, paper, quiet, amber and gold palette, the pass and fail tones, heading, body and evidence type styles, spacing, radii and the named components `ledger-sheet`, `ledger-slot`, `evidence-readout`, `field-pointer`, `verdict-pass` and `verdict-fail`. The Home's shadow styles read the published `--color-*`, `--typography-*`, `--spacing-*`, `--radius-*` and `--component-*` variables, falling back to the same literal values when no design is published.
+
+The core blocks in `ui/chunks/` (`status`, `repair`, `validate`, `registry`, `scaffold`, `conformance`) describe what each operation checks and which output fields carry its verdict. Each names `panel: home` so the composed page can place the live panel beside it.
+
+## Installed workflows
+
+Use explicit buttons and an Enter handler that validate the form and invoke the existing command bridge. Project structured negative verdicts from the owning command and reserve the unavailable state for requests without a verdict. Additional workflow blocks reuse existing operations and validated JSON pointers.
