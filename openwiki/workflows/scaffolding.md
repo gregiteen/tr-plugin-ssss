@@ -9,6 +9,9 @@ sources:
   - id: openwiki-source-0f02475ab82f8d024c0027a1
     resource: repo://runtime/project-scaffold.mjs
 generated: { by: "openwiki/0.7.3", at: "2026-11-08T04:03:23.249Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-12T21:01:58.582Z
 ---
 
 # Scaffolding Workflow
