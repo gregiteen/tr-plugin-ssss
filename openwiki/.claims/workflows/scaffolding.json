@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a3804a868c6d6d3154a3f29131cb9e61684358b8730c1847868a76c26e3cd6df",
+  "claims": [
+    {
+      "id": "claim_6c6a32571eed4a03bef3d8ae562bc832",
+      "statement": "The scaffolding workflow generates complete SSSS projects using the canonical toolkit.",
+      "evidence": [
+        {
+          "resource": "repo://runtime/project-scaffold.mjs#L1-L9",
+          "version": "repo-lines-v1:sha256:322aa26913ff851394fae7848ab1ddba910ed8895ec3de5fd22f36d0938b5c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBmNmViZWY5NTJiNDI1OGE4MWFiYTdkODVmM2ViNmIyMDA1NDNlMWQ2MjZhZTIxYjk0OTM5MmM3OWVmZTdhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ea46e2c418743f1958849d9c2ec1c75",
+      "statement": "The installation module ensures correct file paths, proper permissions, and version consistency.",
+      "evidence": [
+        {
+          "resource": "repo://runtime/installation.cjs#L1-L20",
+          "version": "repo-lines-v1:sha256:86eb01aa80e393dcbfa8f0c38629f1098db98cec95c9199004ca67eaff2937e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NWYzY2NhOWE0NjM3YzM0NTkzYzViNGRjNTY5OGQ2MzY4YjkxY2U0M2Y2ZDI2MjczYTcwYzQzMGE2NmI3MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTVlZDExNTVjZjRlMGM3Zjc2MDU4ODI3NmJjMzExMjYwY2UxMWMzMTMzMDE5YTQ5OGU0YmQ4OGUxY2I5ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMDA4ODIwMjM4MjdiODM2NzFmY2Y2Y2M5YzY3YWRmMjhhYmNhMmQ3MjkwNjdjMTUyY2YwY2M3ODQ0MGIzOGIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-08T04:03:23.249Z"
+  }
+}
