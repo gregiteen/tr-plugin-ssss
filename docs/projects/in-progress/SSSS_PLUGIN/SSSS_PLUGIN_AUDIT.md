@@ -9,7 +9,7 @@
 
 ## 1. Scope and method
 
-Greg authorized a required SSSS integration plugin, a separate project/repository, and completion of the related Meta Harness, context and Cloudroom work. This audit covers SSSS distribution, initialization/upgrades, canonical scaffolding, actual validator gates, and the plugin interface. The canonical SSSS protocol/engine remains in `@gregiteen/ssss-cli`; portable memory remains in Total Recall core. No publication, deployment, billing or push is authorized.
+Greg authorized a required SSSS integration plugin, a separate project/repository, and completion of the related Metaharness, context and Cloudroom work. This audit covers SSSS distribution, initialization/upgrades, canonical scaffolding, actual validator gates, and the plugin interface. The canonical SSSS protocol/engine remains in `@gregiteen/ssss-cli`; portable memory remains in Total Recall core. No publication, deployment, billing or push is authorized.
 
 Read the complete Total Recall `required-plugins.mjs`, `portable-skills-maintenance.mjs`, package gate and plugin creator; relevant initialization/update paths; canonical SSSS `cmd-new.mjs`, validator and registry commands; plugin/project/SSSS skills. The plugin creator generated the initial repository before the audit baseline; no hand-authored implementation preceded this audit. Its unconditional ready capability is a scaffold defect to replace, not evidence of readiness.
 
@@ -37,7 +37,7 @@ Resolve canonical package paths from explicit roots/installed dependencies, neve
 
 ## 7. Standing-rule conflicts
 
-Required plugin/skill/full scaffold must ship in every install. Existing special-case core initialization can omit `ssss` entirely and warns/skips missing skill source. Existing default plugin list has nine entries, without SSSS. Core must retain only a generic loader/lifecycle hook; plugin owns distribution, diagnostics and scaffold generation. Real validation must inspect `valid`, not merely the process exit. No Meta Harness runtime will be used until its own completion is verified.
+Required plugin/skill/full scaffold must ship in every install. Existing special-case core initialization can omit `ssss` entirely and warns/skips missing skill source. Existing default plugin list has nine entries, without SSSS. Core must retain only a generic loader/lifecycle hook; plugin owns distribution, diagnostics and scaffold generation. Real validation must inspect `valid`, not merely the process exit. No Metaharness runtime will be used until its own completion is verified.
 
 ## 8. Quality baseline
 
@@ -51,7 +51,7 @@ No new UI, consumer mutation path, fresh install or release artifact is certifie
 
 ## 9. Debt and dead code
 
-Bare `ssss` is a help launcher that exits successfully. It is not a validator gate. Existing Meta Harness generated gate was removed after finding this; replace it with target-aware validation rather than restoring the no-op. Core has a legitimate registry lock checker that already rejects `valid:false`. Extract distribution/maintenance from core, preserving memory-engine use. Generated plugin capability returns unconditional readiness and must be replaced.
+Bare `ssss` is a help launcher that exits successfully. It is not a validator gate. Existing Metaharness generated gate was removed after finding this; replace it with target-aware validation rather than restoring the no-op. Core has a legitimate registry lock checker that already rejects `valid:false`. Extract distribution/maintenance from core, preserving memory-engine use. Generated plugin capability returns unconditional readiness and must be replaced.
 
 ## 10. Deploy and operations
 
@@ -77,7 +77,7 @@ All findings are in scope; none are deferred.
 
 ## 13. Impact on the requested change
 
-The plugin supplies the real SSSS gate needed for Meta Harness, enforces all-install packaging, and provides Cloudroom with canonical scaffolding. Core context/OpenWiki work remains separately owned. Install-hook changes must not increase every-turn prompt payload: compact discovery points to the skill and full scaffold on demand.
+The plugin supplies the real SSSS gate needed for Metaharness, enforces all-install packaging, and provides Cloudroom with canonical scaffolding. Core context/OpenWiki work remains separately owned. Install-hook changes must not increase every-turn prompt payload: compact discovery points to the skill and full scaffold on demand.
 
 ## 14. Decisions
 

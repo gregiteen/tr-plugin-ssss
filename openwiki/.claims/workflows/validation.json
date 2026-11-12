@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cb1cda3c42896aa7dbbed3292fefb34c31f99f705ff648a35ec77261de55525b",
+  "claims": [
+    {
+      "id": "claim_e00fa3d92e9b4826a94fea6cc473aff8",
+      "statement": "The `validateDocument` function validates Markdown content against the canonical document contract, checking document structure, required fields, and compliance with the SSSS schema.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L30-L36",
+          "version": "repo-lines-v1:sha256:47a74b9826903115be6594f5a8ed5542e29e24f6863b908960b081ddfb5a9386:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5MWJhYjA5NDgyZDJkOTBmZDljN2UzM2NlYzA5YmM1ODQxNDllMGMzNzYxNjM2MTI1Y2M1MTYyMzk0MDZlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU2YTFkZDhlNjk1ZWQ5NDkxOThkNmIwMDQ0OTMzNGEyZDVjMjBlYzVhYzExZWI4NThlOGFlMDM3NTE1MWUwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdjYmI0NGMyMmNkNDhlZjE1ZmExOGJiZmI2NTcxZTcwZTUzOGU0NmNmNGEyMjAxMGZkOGMyOTdkYmM3NDNlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aeb37333bcc468cb72441270e0e006b",
+      "statement": "The `verifyRegistry` function compares a lock file against the composed registry layers to ensure version compatibility and lock file integrity.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L38-L48",
+          "version": "repo-lines-v1:sha256:ef03d177c514ca050c69cda74d3a8d7f7415097b6ce86935544c195803422a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzM2ExODk4ZDExNjM1OTYwZWE0NWYzN2RlMDkzNDRhZmQxMTk4NTJkMTllYTVlMjgxMGVmNzkyNjUzNWY0ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZWNmY2E3MWM2YTQ1YmEwYzc0YzQ3YzIxNmZmOGZjMzYwZjc5N2FlMTNiYWU3ZWM3ZTRkMGNiOTQ4OTY4NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYzUzZTRlY2Q4ZWMyYzJjMmZjOWQ2MWQwYjI1Zjk0YzA4MzUwMTY2OGQyNjcwMDAwYWNiMmY2NjdkYjYwODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc87e25030f64e1caca61ae421f081e0",
+      "statement": "The SSSS CLI provides built-in commands (`validate` and `registry`) for validating documents and registries.",
+      "evidence": [
+        {
+          "resource": "repo://plugin.json#L22-L37",
+          "version": "repo-lines-v1:sha256:50f29a5c1f1a72867070a33f8ba7237a711efeafe537cb4850109cd4ca8bc8da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZmQ4NzFiNzA3ZDJkYzJlODA4ZWU3YmE1NTNmOGRkYjk0ZmIxNGQ3MWE2ZjUwZDhhN2Y5YjgzODM1NjM3ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMzBkMDMyZDA1YWQ1NWViZWFiYTVlY2M1NzhhMGViNDgxNjgwNDM0MjczMmJkMzFkZDZlNmVmZDdiNDRhYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmOWQ2MTI4NmQ3MDBhNTMyN2M0ZTYyMzBmMjIzZTE2ZWVlYTg5NTcxN2JiYTYwNWQ1N2UwZDAxNjdiY2JiOWYifQ"
+        },
+        {
+          "resource": "repo://plugin.json#L40-L47",
+          "version": "repo-lines-v1:sha256:29ad8487741bdb49b5cd097c4b48c896049cfe6aa4313fcd27ddaf12331aa3ba:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzNWEyNDlkNzdmOGNlM2RlYWY2NThjYjY5YzcwMDc1ZDdiNzBiNjZiNTY1ZjI0YmJhYWExZmNiNmI3Nzc2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk1YjhjNWJmODYzNzQzNjcxZGVmM2Y2MzBlYjIzMmQ1OWE3YTYzNGEwNzBmYzQzNmVlYzM3YTg2NzRlNmMzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNmYjhlMWUyM2NlMjI0MGQ0MzNkNWZlYjY2N2NlOTJjZmJlNjBlNjg1Yjk2ZjM4MWZmMDdhMTlmZDMyZmIwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJmZmJmNzY0OGQ1MGIyYWRkNDEyODU4OGI4M2M3ZGQ3ZTk1OGJhNmIxZTUwMmI1NTYyYzkxZjc3YWUyM2MyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eea9f96ae4c34078b187cdd844ce1cb2",
+      "statement": "Document validation ensures compliance with frontmatter structure, required metadata, and SSSS schema.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L30-L36",
+          "version": "repo-lines-v1:sha256:47a74b9826903115be6594f5a8ed5542e29e24f6863b908960b081ddfb5a9386:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5MWJhYjA5NDgyZDJkOTBmZDljN2UzM2NlYzA5YmM1ODQxNDllMGMzNzYxNjM2MTI1Y2M1MTYyMzk0MDZlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU2YTFkZDhlNjk1ZWQ5NDkxOThkNmIwMDQ0OTMzNGEyZDVjMjBlYzVhYzExZWI4NThlOGFlMDM3NTE1MWUwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdjYmI0NGMyMmNkNDhlZjE1ZmExOGJiZmI2NTcxZTcwZTUzOGU0NmNmNGEyMjAxMGZkOGMyOTdkYmM3NDNlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccfd08ee0f5748a59c76377dc03ac55a",
+      "statement": "Registry validation includes checks for core and extension registry layers, version compatibility, and lock file integrity.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L38-L48",
+          "version": "repo-lines-v1:sha256:ef03d177c514ca050c69cda74d3a8d7f7415097b6ce86935544c195803422a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzM2ExODk4ZDExNjM1OTYwZWE0NWYzN2RlMDkzNDRhZmQxMTk4NTJkMTllYTVlMjgxMGVmNzkyNjUzNWY0ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZWNmY2E3MWM2YTQ1YmEwYzc0YzQ3YzIxNmZmOGZjMzYwZjc5N2FlMTNiYWU3ZWM3ZTRkMGNiOTQ4OTY4NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYzUzZTRlY2Q4ZWMyYzJjMmZjOWQ2MWQwYjI1Zjk0YzA4MzUwMTY2OGQyNjcwMDAwYWNiMmY2NjdkYjYwODMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-08T04:03:23.249Z"
+  }
+}

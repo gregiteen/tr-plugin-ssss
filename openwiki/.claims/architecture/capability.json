@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4f3928a5d6a70540ecaf898d5ded7c0519e801d67e2f014ca45e8c03df7eb45f",
+  "claims": [
+    {
+      "id": "claim_0f5aea27505945288d444a4e2cda0635",
+      "statement": "The Capability module provides functions for interacting with the SSSS engine including project scaffolding, document validation, registry verification, and conformance testing.",
+      "evidence": [
+        {
+          "resource": "repo://capability/BRICK.md",
+          "version": "repo-file-v1:sha256:57bbb9db73a1d6526156fd94b2dcc58457a37cabe8a7fd149179af8182d3b424"
+        },
+        {
+          "resource": "repo://capability/index.mjs",
+          "version": "repo-file-v1:sha256:1c55b00a8bd5ce94314d39fa8f4bfcf3e662e8e0632c91e3222b2274c16ec23f"
+        },
+        {
+          "resource": "repo://capability/toolchain.cjs",
+          "version": "repo-file-v1:sha256:4724c3bc47836c72976aa5514aca9beec0e54ba9c5db955972b0a9f1efd5ed76"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c4300627bc04db58deebf984e8cd070",
+      "statement": "The canonicalToolchain() function resolves the pinned engine, registry version, and executable from the installed package.",
+      "evidence": [
+        {
+          "resource": "repo://capability/toolchain.cjs#L10-L30",
+          "version": "repo-lines-v1:sha256:ec77449e8dfee07764d35325e913e926316f516fc294f908c660f4ead8d98369:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MjFlNzY5NDZkMTBmN2Y0YTQwZWFkODk5ODQ2ODcyYjJlYTIzYzIzMzAyNGEwMGI5MWFlYTY0OWE2MjUxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ODY3NTBmNjE1ZjQ2MWU4N2VkOTVhZWVlZmNlYTRlZTVjNDVkNTM1YTZmMzk4M2I0ZjY4MjA3N2EwZTZiNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZGEyOGM2YjMzY2U4NjAyZTcwNzZiMDIzODEyNGFkM2ZiNzEzNDA1OThjYjQ1MmE4YzcxMDdiZDYxZDA1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2M2VlYThjNTBjMzM3YTk3ZDY2Y2NlODFhMzQzZWQ1OWE5YWYzZGJiOWJmN2Y2ODY4NGE0ZGU3NzFiNDJhZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e65d4ce466249d19394677a36a3e8a2",
+      "statement": "The scaffoldProject() function generates a complete standalone project in the specified directory with options for name, extension, and Git initialization.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L9-L33",
+          "version": "repo-lines-v1:sha256:fd5b422a6adb896c0fd70c5a8718c94438978d8c6ef4b73758a0fd1802da5c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NmIxZWUzOTZiNjc3ZjFhYTFiYzhkODc3NDQ4MDJlYTVjOTkxYWFiZDAzNmNhMzQxOTAwOWU2NzgzZGRmNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNzRlNjg4YzcwNmNkY2NjZWVlYjNiOWUxNzI2MGM2MjIwMzRhOWI1ZjY1ODI2ZjY4MjcwZGIxMmEzYmYzNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMGQzNGU4N2U5NmFhODQ3YjQ0YWY5ODI1YTgxZTNkNTdkZjdkMjJjNDY1YmE1NjBkYzFjMDcwY2QxNWQxMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZjg4YzA5ZWI3MWY3MTE2MDBjYjA3N2E3MGIxOGNiOGY3NDlkODEyOTU5ODI1YzJhNjQ0YmQ4OGQzNmEyMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f64f01b669bb4e82b86336903d48e420",
+      "statement": "The validateDocument() function validates Markdown content against the canonical document contract and returns validation results.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L36-L41",
+          "version": "repo-lines-v1:sha256:23d0bc1cf1d8a39cc398e5da63e5fde6a3dafbcf1547e87fceac6dcd8e2e8b91:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVlZjMzOGMzNWUzM2ZkMmJhMDRhNzNlZTI4MDgxMWNiZjYwOTg1MTA0N2M3OWM5NTU1ZTZmNThkMzU5MjY4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzNzI1MjdmODliOGNmNTUwNTkyY2Y0OWZiM2VmY2VkZTY2NDI4Y2VmYzEwMmJiM2JjYTJhYjczMThmY2EwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZiODdiMzNhOGM2OTgwZWU5YWNiZGExZjM2NmFmZDNiODRmMGMyYmU4ZmI5OTRkN2QxYzE1MDFiZGQ2YTdkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1484f24f3cae485789a07db111ebbaca",
+      "statement": "The verifyRegistry() function compares a lock file against the composed registry and returns verification results.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L44-L50",
+          "version": "repo-lines-v1:sha256:4bcefb8769b72760979b12961ff19aa3fc1d457a2d1d0412eb3908d193447e80:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y0NTA4ODJmMmVmMTk3ZjcxMjdkZjI3NmQwYzIwMWYwNWJiY2I0NzBjYmJlMzg3MjhlOTQ0ZWZmMGEyNjg0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI3MDFmMWYyMDMzMTUzOWIyZjMwZmZjMjA1N2RmZDJiYzlhYTkwMjJlMDVhMDAwNDhiZTM5MDQ4NTY4NDRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE5NDU1YWJjMmIwYmY0MTE2Nzc3M2VjNTFkZDQ2MWQ5MjMzZTUzZTk3ZjMzNTIwMGY2ZWE2MzExZTM2M2JkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ1OTUyMGQ3MjlmNDQ4OTM1NThhODY0MmU4MmMzMzUzYWQzMDhiOThjMjkxNDcwNzIyNWYwZDJlNzI4ODRkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1455a5a16bc4af19dec5293c94af68f",
+      "statement": "The runConformance() function runs the reference engine conformance suite and returns process results.",
+      "evidence": [
+        {
+          "resource": "repo://capability/index.mjs#L52-L56",
+          "version": "repo-lines-v1:sha256:1e8faf56a6a2831fc3568510f19ff7ad61bb57fbc3e6dacae8650b765a988255:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDliZmRiMWQ0NjI0ZTg0N2I4Mjk3YWRkY2RlZWM3ZTI0NDFlYjE1YWZiODdlMTYwZTBjNDY0NmI2ZmVjYmUyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZjNTNlNGVjZDhlYzJjMmMyZmM5ZDYxZDBiMjVmOTRjMDgzNTAxNjY4ZDI2NzAwMDBhY2IyZjY2N2RiNjA4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFiNGIyYWI1NTIzMzJlN2I0Y2QxZTFmZGIxNzJlZTIxYzQ1MzE2NmVlNThmNjNhYjllNzA5Zjc1NjhkZTRlNCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-08T04:03:23.249Z"
+  }
+}

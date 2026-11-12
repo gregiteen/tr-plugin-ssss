@@ -1,12 +1,33 @@
 {
   "schemaVersion": 1,
   "pages": {
-    "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:3dfff318ec534457c69f46ce9737c958cb98f1ea1dbbd3ef4b752cfdac9c9f79",
+    "/openwiki/architecture/capability.md": {
+      "pageVersion": "sha256:4f3928a5d6a70540ecaf898d5ded7c0519e801d67e2f014ca45e8c03df7eb45f",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "642d623b-f649-483f-8b66-4ec55589cf9f",
-      "gitHead": "4674d69449bfd2cce731c3980b2e0b2e28972c29",
-      "sourceFingerprint": "sha256:ba13430f8a0424e0767af6081ff8f7892e9aa50c6096a47da4bbb3694cc5980c"
+      "completedRunId": "63090bf4-98a9-4926-95f4-6d3c9367d264",
+      "gitHead": "4a1922edfbb778c89f17bf2612fc542f7e43a0ce",
+      "sourceFingerprint": "sha256:f1e4d142060903411787c8385b56cf9497dfa0c1b0cabf36cc9473629ce0a3d8"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:56c975fabb04e1cec807d722792e51368b7a6e5bb33f278d3a879ccba8b8ac28",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "63090bf4-98a9-4926-95f4-6d3c9367d264",
+      "gitHead": "4a1922edfbb778c89f17bf2612fc542f7e43a0ce",
+      "sourceFingerprint": "sha256:f1e4d142060903411787c8385b56cf9497dfa0c1b0cabf36cc9473629ce0a3d8"
+    },
+    "/openwiki/workflows/scaffolding.md": {
+      "pageVersion": "sha256:a3804a868c6d6d3154a3f29131cb9e61684358b8730c1847868a76c26e3cd6df",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "63090bf4-98a9-4926-95f4-6d3c9367d264",
+      "gitHead": "4a1922edfbb778c89f17bf2612fc542f7e43a0ce",
+      "sourceFingerprint": "sha256:f1e4d142060903411787c8385b56cf9497dfa0c1b0cabf36cc9473629ce0a3d8"
+    },
+    "/openwiki/workflows/validation.md": {
+      "pageVersion": "sha256:cb1cda3c42896aa7dbbed3292fefb34c31f99f705ff648a35ec77261de55525b",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "63090bf4-98a9-4926-95f4-6d3c9367d264",
+      "gitHead": "4a1922edfbb778c89f17bf2612fc542f7e43a0ce",
+      "sourceFingerprint": "sha256:f1e4d142060903411787c8385b56cf9497dfa0c1b0cabf36cc9473629ce0a3d8"
     }
   }
 }

@@ -10,3 +10,4 @@ okf_version: "0.2"
 
 - [agents](agents/)
 - [architecture](architecture/)
+- [workflows](workflows/)

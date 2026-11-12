@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-10T01:07:19.257Z",
+  "completedAt": "2026-11-10T01:07:21.119Z",
+  "sourceCommit": "4a1922edfbb778c89f17bf2612fc542f7e43a0ce",
+  "action": "refreshed",
+  "mode": "update",
+  "exitCode": 0,
+  "signal": null,
+  "error": "",
+  "stdout": "Ingesting from LangSmith…\nLangSmith is not configured for this repository.\nFinalizing repository wiki\n",
+  "stderr": ""
+}
