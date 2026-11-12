@@ -3,9 +3,6 @@ type: workflow
 title: Scaffolding Workflow
 description: Detailed guide to generating and managing SSSS project scaffolds using the canonical toolkit
 tags: [ssss, scaffold, project-generation]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-08T04:03:23.249Z
 sources:
   - id: openwiki-source-c92c9cc8f2b690f4111cc8f0
     resource: repo://runtime/installation.cjs

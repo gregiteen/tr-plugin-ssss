@@ -3,9 +3,6 @@ type: module
 title: Capability Module
 description: Exported functions and their usage for interacting with the SSSS engine
 tags: [ssss, capability, validation]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-08T04:03:23.249Z
 sources:
   - id: openwiki-source-f4395c4071124182948f42ff
     resource: repo://capability/BRICK.md

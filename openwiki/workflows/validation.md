@@ -3,9 +3,6 @@ type: workflow
 title: Validation Workflow
 description: Detailed process for validating SSSS documents and registries to ensure compliance with the canonical contract.
 tags: [ssss, validation, quality]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-08T04:03:23.249Z
 sources:
   - id: openwiki-source-082f920c502f6365eb5fbe9c
     resource: repo://capability/index.mjs
