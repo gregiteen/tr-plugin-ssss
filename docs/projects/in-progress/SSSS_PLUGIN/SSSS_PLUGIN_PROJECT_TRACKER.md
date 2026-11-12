@@ -43,6 +43,15 @@
 - [x] Fix `runtime/installation.cjs`, version 0.1.2.
 - [ ] Ship in Total Recall 3.43.1 and verify the MacBook layout.
 
+## Native Home and SSSS UI blocks — 2026-11-08
+
+- [/] SH-01. Root `DESIGN.md` with frontmatter tokens and named components. Authored, not yet compiled by the host.
+- [/] SH-02. Native Home panel `ui/home.js`. Authored, not yet rendered.
+- [/] SH-03. Six operation blocks in `ui/chunks/`. Authored, not yet run through `plugin chunks validate`.
+- [/] SH-04. Manifest `ui.home`, `ui.design_tokens`, `home` element, `auth`; package `files`. Authored.
+- [/] SH-05. `test/ui-home.test.mjs`. Authored, not yet run.
+- [ ] SH-06. Mac mini verification and removal of the superseded `ui/DESIGN.md`.
+
 ## Action Log
 
 | Timestamp (UTC) | Agent | Action | Result | Evidence |
@@ -57,3 +66,21 @@
 | 2026-11-06T00:00Z | Codex | Record SS-B03 before editing the owner CLI | Reproduced the failure after the host relocated the shared skills directory. Host fixture passed safe relocation and unsafe target denial. The actual project brain now provisions. | `brain ensure`, host relocation and required installation specs |
 | 2026-11-06T00:06Z | Codex | Verify managed repair, provisioned owner project and global scope | Owner 7/7 and the related host batch 17/17. Actual global `ssss repair` and owner project `ssss status` both pass, each with 11 skill and 10 scaffold files. The prior repinned scaffold is retained by the recovery receipt. | `npm test`, `total-recall ssss repair --scope global --json`, `total-recall ssss status --scope project --json` |
 - `2026-11-07T03:24Z` — Claude Opus 5.5, Mac mini. Greg approved 3.43.1. Audited the symlinked skill failure. See the 2026-11-06 audit section.
+- `2026-11-08` — Claude Opus 5.5, worktree `tr-plugin-ssss-sssschunks`, file tools only. Audited the host chunk, Home and design contracts and the six operations' output fields. Added Home documents for SH-01 to SH-06. Wrote `DESIGN.md`, `ui/home.js`, `ui/chunks/{status,repair,validate,registry,scaffold,conformance}.md` and `test/ui-home.test.mjs`. Edited `plugin.json` and `package.json`. No shell was available, so no test, validator or render has run. `ui/DESIGN.md` is superseded and still needs deletion. No commit, push, deploy, spending or credential use.
+
+## SH-07 · Legacy card retirement
+
+- [x] Retire the old card and design and verify the existing Home and package.
+
+2026-11-08 · Codex · SH-07. All 31 owner tests, canonical scaffold parity, and 14 candidate manifest and Home checks passed. The offline package includes the Home, root design, managed assets, and all six operation blocks.
+
+## Installed workflow verification
+
+- [x] SH-08. Restore click and keyboard actions and retain structured negative reports.
+- [x] SH-09. Add and verify dedicated diagnosis and registry preflight blocks.
+
+| Timestamp (UTC) | Agent | Action | Outcome |
+| --- | --- | --- | --- |
+| 2026-11-08T23:20Z | Codex | Read the installed Home bridge and exercised disposable owner workflows | Valid and invalid document checks, scaffold and conformance returned their real results. Installation status reported the preview's missing managed Total Recall skill. |
+| 2026-11-08T23:24Z | Codex | Fixed sandbox click and Enter actions, preserved negative reports and verified the package | Owner suite passed 34 of 34 and canonical scaffold parity passed. Eight packaged blocks cover all six operations with 50 validated bindings and zero diagnostics. |
+| 2026-11-08T23:24Z | Codex | Rechecked the authenticated preview after its brain was initialized | Engine 0.14.5 and spec 0.9 reported complete skill and scaffold. Matching lock and valid document passed. A tampered lock and incomplete document were rejected. Disposable scaffold produced 10 files. Installed conformance passed. |

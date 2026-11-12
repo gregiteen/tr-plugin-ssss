@@ -26,3 +26,19 @@ Required SSSS source is available offline after installation. No credential or p
 **SS-R9.** Ordinary package maintenance must leave managed scaffold bytes intact. Recover prior updater drift only when the receipt and all unrelated files match, retain the replaced scaffold for recovery, and reject arbitrary edits. Maintenance and installation must derive the managed portable core from the same installed package.
 
 **SS-R10.** Installed `status` and `repair` use the host-verified shared directory after relocation. Unsafe directories and links in managed assets still fail.
+
+## Native Home and SSSS UI blocks — 2026-11-08
+
+**SS-R11 (H-001).** The Home is a native panel that reads `status --json` when it opens and shows the parsed engine, spec, skill and scaffold readings. Without a bridge, or after a failed read, it says the reading is unavailable and keeps no stale values. Repair, scaffold, validate, registry and conformance run only when the operator acts, and each shows its own parsed verdict.
+
+**SS-R12 (H-001).** Each of the six declared operations has one portable block in `ui/chunks/` that uses the exact frontmatter contract, names its operation, and binds only verified output pointers. Each block body is raw, scriptless HTML with no forms, inert controls or invented binding attributes, and refers live work to the `home` panel.
+
+**SS-R13 (H-002).** Root `DESIGN.md` carries frontmatter tokens and named components. The Home and blocks style themselves from the published variables and `data-design-component` recipes. `ui.design_tokens` is `DESIGN.md` and the package includes `DESIGN.md` and `ui/`.
+
+**SS-R14 (H-003).** The manifest declares `{"plugin":"auth","methods":["passkey","google-oauth2"],"session_verification":true}`.
+
+**SS-R15.** Package the authenticated Home, root design, and six operation blocks as the SSSS interface.
+
+## Installed workflows
+
+Validate, verify the lock, create a scaffold and run conformance through the authenticated Home. Support click and keyboard activation, and keep negative validation findings distinct from a transport failure. Provide dedicated blocks for diagnosing document errors and checking the effective workspace registry.

@@ -116,3 +116,40 @@ Two further faults in the same function. In the global case the link is the shar
 
 Required: a link leading to a complete, current skill is left alone, like a linked plugin. A dangling or stale link is replaced by a real managed folder, with the link's target untouched and any `ssss` wrapper carried over. A project's link to the shared skill stays a link, and if the shared skill is stale it fails explicitly, because the shared install is repaired where it lives. The result reports any replaced link.
 
+## Native Home and SSSS UI blocks — 2026-11-08
+
+Scope is this owner worktree only. Before this change the manifest declared one `card` element, `ui.design_tokens` pointed at `ui/DESIGN.md` in the legacy fenced `tokens:` format, and there was no `ui.home`, root `DESIGN.md`, `ui/chunks/` or `auth` declaration. `package.json` `files` did not include a root `DESIGN.md`.
+
+Host contract, read from the plugin-directory host source (`src/core/ui-chunks.mjs`, `src/core/plugin-contracts/ui.mjs`, `src/core/app-deploy/design-tokens.mjs` and the plugin skill's `generative-home.md`):
+
+- `ui.home` must name a declared `panel`, `form`, `list`, `detail` or `widget` element, and requires `ui.design_tokens`.
+- A chunk is `ui/chunks/<id>.md` with the `ui-chunk:chunk` type. `plugin` and `id` must match the manifest and filename. `operations` must be declared CLI names. `data` entries use `operation:/json/pointer`, at most 24. `panel` must be a declared non-card element whose module exists. The body must start with `<`.
+- `DESIGN.md` frontmatter publishes `colors`, `typography`, `spacing`, `rounded` and `components` as `--color-*`, `--typography-<style>-*`, `--spacing-*`, `--radius-*` and `--component-<name>-*` CSS variables, plus `[data-design-component]` rules. Values may not contain `; { } < > \`, newlines, comments or `url(`.
+
+Verified output fields, from the owner source that produces them (`cli.mjs` adds `checkedAt` to every result and replaces a thrown error with `{ ok: false, error }`):
+
+| Operation | Source | Fields |
+| --- | --- | --- |
+| `status` | `runtime/installation.cjs` `inspectInstalled` | `ok`, `version`, `specVersion`, `skill.{ok,path,files,error}`, `scaffold.{ok,path,files,error}` |
+| `repair` | `ensureInstallation` | the `status` fields plus optional `recoveredFrom` and `replacedLink.{path,target}` |
+| `validate` | `capability/index.mjs` `validateDocument` | `ok`, `valid`, `type`, `errors`, `warnings` |
+| `registry` | `verifyRegistry` and the canonical `verifyRegistryLock` | `ok`, `valid`, `expected_integrity`, `actual_integrity`, `specVersion` |
+| `scaffold` | `scaffoldProject` | `ok`, `directory`, `files`, `version` |
+| `conformance` | `runConformance` | `ok`, `exitCode`, `signal`, `output`, `error` |
+
+| ID | Priority | Evidence | Disposition |
+| --- | --- | --- | --- |
+| H-001 | P1 | No `ui.home`, root `DESIGN.md` or chunks | Author a native Home panel, a root design and one block per operation. |
+| H-002 | P2 | Design tokens use the legacy fenced format with no named components | Move to frontmatter tokens and named components. `ui/DESIGN.md` is superseded. |
+| H-003 | P2 | No `auth` declaration | Declare the bundled Auth owner for dashboard session verification. No external credential: the plugin needs none. |
+
+No network provider, credential or paid service is involved.
+
+## SS-RETIRE · Legacy card retirement
+
+The package manifest and all six operation blocks name the new Home, and the manifest points to the root design. The card declaration and legacy test are the only active references to the retired UI. The old design has no runtime reader.
+
+## Installed workflows — 2026-11-08
+
+The authenticated preview runner accepted a valid SSSS skill document, rejected an incomplete document with four findings, created a disposable 10-file scaffold and passed conformance. Preview installation status stopped at the missing managed Total Recall skill before inspecting SSSS assets. The installed Home binds its four operation forms to submit, which a sandbox without form permission suppresses. The host rejects a nonzero exit with the owner's structured report, but Home currently displays that report as a transport error. [HTML form submission algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm) · [SSSS specification](https://github.com/gregiteen/ssss/blob/main/docs/ssss-spec.md)
+
