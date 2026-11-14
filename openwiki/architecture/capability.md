@@ -11,6 +11,9 @@ sources:
   - id: openwiki-source-71283eb228367742912d0340
     resource: repo://capability/toolchain.cjs
 generated: { by: "openwiki/0.7.3", at: "2026-11-08T04:03:23.249Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-12T22:16:53.492Z
 ---
 
 # Capability Module
