@@ -272,3 +272,36 @@ test('status reports a stale or dangling link as a problem and changes nothing',
   assert.equal(installation.inspectInstallation({ brainDir, sharedBrainDir: brainDir }).skill.ok, false);
   assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
 });
+
+// The host carries the pinned engine under an alias, and an unrelated global install of another
+// version sits in an ancestor node_modules under the engine's real name.
+function shadowedPlugin(t, { alias = true } = {}) {
+  const root = fs.realpathSync(workspace(t));
+  const plugin = path.join(root, 'host', 'plugin');
+  fs.mkdirSync(path.join(plugin, 'capability'), { recursive: true });
+  fs.copyFileSync(fileURLToPath(new URL('../capability/toolchain.cjs', import.meta.url)), path.join(plugin, 'capability', 'toolchain.cjs'));
+  const { version, root: engine } = canonicalToolchain();
+  fs.writeFileSync(path.join(plugin, 'package.json'), JSON.stringify({ dependencies: { '@gregiteen/ssss-cli': version } }));
+  if (alias) {
+    fs.mkdirSync(path.join(root, 'host', 'node_modules', '@ssss'), { recursive: true });
+    fs.cpSync(engine, path.join(root, 'host', 'node_modules', '@ssss', 'cli'), { recursive: true, dereference: true });
+  }
+  const stray = path.join(root, 'node_modules', '@gregiteen', 'ssss-cli');
+  fs.mkdirSync(stray, { recursive: true });
+  fs.writeFileSync(path.join(stray, 'package.json'), JSON.stringify({ name: '@gregiteen/ssss-cli', version: '99.0.0' }));
+  const run = spawnSync(process.execPath, ['-e', `const t=require(${JSON.stringify(path.join(plugin, 'capability', 'toolchain.cjs'))});try{const r=t.canonicalToolchain();console.log(JSON.stringify({version:r.version,root:r.root}))}catch(e){console.log(JSON.stringify({error:e.message}))}`], { encoding: 'utf8', timeout: 30000 });
+  return { version, root, result: JSON.parse(run.stdout) };
+}
+
+test('a stray global engine of another version cannot shadow the pinned one', t => {
+  const { version, root, result } = shadowedPlugin(t);
+  assert.equal(result.error, undefined);
+  assert.equal(result.version, version);
+  assert.equal(result.root, path.join(root, 'host', 'node_modules', '@ssss', 'cli'));
+});
+
+test('without the pinned engine the error names what was found', t => {
+  const { version, result } = shadowedPlugin(t, { alias: false });
+  assert.match(result.error, new RegExp(`must match ${version.replaceAll('.', '\\.')}`));
+  assert.match(result.error, /found @gregiteen\/ssss-cli@99\.0\.0/);
+});
