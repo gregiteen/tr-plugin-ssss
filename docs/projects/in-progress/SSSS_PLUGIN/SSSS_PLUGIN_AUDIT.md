@@ -153,3 +153,10 @@ The package manifest and all six operation blocks name the new Home, and the man
 
 The authenticated preview runner accepted a valid SSSS skill document, rejected an incomplete document with four findings, created a disposable 10-file scaffold and passed conformance. Preview installation status stopped at the missing managed Total Recall skill before inspecting SSSS assets. The installed Home binds its four operation forms to submit, which a sandbox without form permission suppresses. The host rejects a nonzero exit with the owner's structured report, but Home currently displays that report as a transport error. [HTML form submission algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm) · [SSSS specification](https://github.com/gregiteen/ssss/blob/main/docs/ssss-spec.md)
 
+## DOCS-QS-01 — Local quick-start evidence (2026-11-21)
+
+The owner README is the explanation entry point. Its generated or previously modified pages are outside this documentation pass. The installed `total-recall ssss --help` command succeeded. Focused baseline using `total-recall ssss validate --file asset.md --json`. Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0).
+
+The installed validation command was aimed at a synthetic asset. Scaffold repair and live mutation were outside this check.
+
+Disposition: preserve the observed boundary and publish it alongside the runnable quick start. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification) and [captured output](../../../evidence/quickstart-cli.png).

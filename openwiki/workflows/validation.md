@@ -9,9 +9,6 @@ sources:
   - id: openwiki-source-4fac6d67bc4ae44403aedb90
     resource: repo://plugin.json
 generated: { by: "openwiki/0.7.3", at: "2026-11-08T04:03:23.249Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T22:16:53.492Z
 ---
 
 # Validation Workflow

@@ -34,3 +34,9 @@ For SS-B03, reuse host path verification in `status` and `repair`. Verify host p
 7. SH-07. Remove the card registration and unused module, update the Home contract test, and verify the owner tests, candidate recorder, and offline package.
 8. SH-08. Replace form submission with explicit click and keyboard actions. Preserve structured negative verdicts and test the panel boundary.
 9. SH-09. Add the document-diagnostics and registry-preflight blocks. Validate coverage and package inclusion. Verify installed command receipts against a disposable workspace.
+
+## DOCS-QS-01 — Quick-start verification plan
+
+1. Read the manifest, command help, and owner implementation.
+2. Run the selected local CLI or isolated fixture and record its output and exit status.
+3. Link the quick start and one shared capture, then verify all added relative links and whitespace. The [Quick start and screenshot](../../../QUICKSTART.md#local-verification) carries the outcome.

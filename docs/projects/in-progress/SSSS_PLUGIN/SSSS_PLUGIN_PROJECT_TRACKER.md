@@ -52,6 +52,17 @@
 - [/] SH-05. `test/ui-home.test.mjs`. Authored, not yet run.
 - [ ] SH-06. Mac mini verification and removal of the superseded `ui/DESIGN.md`.
 
+## ✅ Phase 4: Quick-start walkthrough
+
+Goal: document the local workflow and capture evidence for the supported path.
+
+- [x] DOCS-QS-01. Add an owner guide with command syntax, safe first run, expected result, and effect boundaries. [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+- [x] Capture actual CLI or owner-fixture output and link it from the guide. [captured output](../../../evidence/quickstart-cli.png).
+
+### Verification log
+
+- 2026-11-21 — `total-recall ssss validate --file asset.md --json`. Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0).
+
 ## Action Log
 
 | Timestamp (UTC) | Agent | Action | Result | Evidence |
@@ -84,3 +95,5 @@
 | 2026-11-08T23:20Z | Codex | Read the installed Home bridge and exercised disposable owner workflows | Valid and invalid document checks, scaffold and conformance returned their real results. Installation status reported the preview's missing managed Total Recall skill. |
 | 2026-11-08T23:24Z | Codex | Fixed sandbox click and Enter actions, preserved negative reports and verified the package | Owner suite passed 34 of 34 and canonical scaffold parity passed. Eight packaged blocks cover all six operations with 50 validated bindings and zero diagnostics. |
 | 2026-11-08T23:24Z | Codex | Rechecked the authenticated preview after its brain was initialized | Engine 0.14.5 and spec 0.9 reported complete skill and scaffold. Matching lock and valid document passed. A tampered lock and incomplete document were rejected. Disposable scaffold produced 10 files. Installed conformance passed. |
+| 2026-11-21T07:54:30Z | Codex | DOCS-QS-01 owner README, guide, local command, and linked capture | Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0). | [Quick start and screenshot](../../../QUICKSTART.md#local-verification) · [captured output](../../../evidence/quickstart-cli.png) |
+| 2026-11-25T00:10Z | Claude Code | Carry SSSS 0.14.6, release 0.2.2 | `@gregiteen/ssss-cli` 0.14.6 was published (docs-only release). The plugin still pinned 0.14.5, so `total-recall update --all-brains` reported "Canonical SSSS package must match 0.14.5" for 72 roots. Pin and lockfile at 0.14.6, `npm run scaffold:refresh` (10 scaffold files, 11 skill files), version 0.2.2 in `package.json`, `package-lock.json` and `plugin.json`. `npm test`: 34 of 34 passed. |

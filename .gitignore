@@ -15,3 +15,6 @@ AGENTS.md
 .agent/skills/total-recall/config/secrets.enc.bak-*
 .agent/skills/total-recall/config/leader.json
 .agent/skills/total-recall/*.pid
+
+# OpenWiki run state
+openwiki/.refresh-started.json

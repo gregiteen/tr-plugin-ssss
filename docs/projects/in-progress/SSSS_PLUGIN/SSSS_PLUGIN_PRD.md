@@ -42,3 +42,7 @@ Required SSSS source is available offline after installation. No credential or p
 ## Installed workflows
 
 Validate, verify the lock, create a scaffold and run conformance through the authenticated Home. Support click and keyboard activation, and keep negative validation findings distinct from a transport failure. Provide dedicated blocks for diagnosing document errors and checking the effective workspace registry.
+
+## DOCS-QS-01 — Quick-start acceptance
+
+Link the owner explanation to a repeatable first workflow and a useful next workflow. Describe prerequisites, output, and the boundary between local reads, writes, and provider use. The evidence must say which behavior was actually exercised. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification).

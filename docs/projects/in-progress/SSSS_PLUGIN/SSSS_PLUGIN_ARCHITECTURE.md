@@ -33,3 +33,7 @@ The core blocks in `ui/chunks/` (`status`, `repair`, `validate`, `registry`, `sc
 ## Installed workflows
 
 Use explicit buttons and an Enter handler that validate the form and invoke the existing command bridge. Project structured negative verdicts from the owning command and reserve the unavailable state for requests without a verdict. Additional workflow blocks reuse existing operations and validated JSON pointers.
+
+## DOCS-QS-01 — Workflow evidence boundary
+
+The owner README links to authored documentation under `docs/`. The quick start describes local execution separately from configured runtime behavior. The installed validation command was aimed at a synthetic asset. Scaffold repair and live mutation were outside this check. The capture is stored once and linked from the [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
