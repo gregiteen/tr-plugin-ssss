@@ -40,3 +40,7 @@ For SS-B03, reuse host path verification in `status` and `repair`. Verify host p
 1. Read the manifest, command help, and owner implementation.
 2. Run the selected local CLI or isolated fixture and record its output and exit status.
 3. Link the quick start and one shared capture, then verify all added relative links and whitespace. The [Quick start and screenshot](../../../QUICKSTART.md#local-verification) carries the outcome.
+
+## RELEASE-02 steps
+
+Repin to the published engine patch, refresh the scaffold, bump both plugin manifests, run owner gates, push the release and verify shared installation and status via the owning CLI.

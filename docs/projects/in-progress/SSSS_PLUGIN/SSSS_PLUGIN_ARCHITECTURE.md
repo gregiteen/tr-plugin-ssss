@@ -37,3 +37,7 @@ Use explicit buttons and an Enter handler that validate the form and invoke the 
 ## DOCS-QS-01 — Workflow evidence boundary
 
 The owner README links to authored documentation under `docs/`. The quick start describes local execution separately from configured runtime behavior. The installed validation command was aimed at a synthetic asset. Scaffold repair and live mutation were outside this check. The capture is stored once and linked from the [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+
+## RELEASE-02 release scope
+
+The existing engine release helper accepts the owner checkout for bundled installs. The plugin manager installs the released plugin at shared scope, and the SSSS CLI repairs and verifies only globally managed assets for this distribution. The owner generator remains the authority for scaffold and skill receipts.

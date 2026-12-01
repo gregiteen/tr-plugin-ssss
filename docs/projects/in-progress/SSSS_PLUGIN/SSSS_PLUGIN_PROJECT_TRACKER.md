@@ -63,6 +63,8 @@ Goal: document the local workflow and capture evidence for the supported path.
 
 - 2026-11-21 — `total-recall ssss validate --file asset.md --json`. Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0).
 
+- [/] RELEASE-02. Carry the engine follow-up and verify the matching shared install.
+
 ## Action Log
 
 | Timestamp (UTC) | Agent | Action | Result | Evidence |
@@ -97,3 +99,5 @@ Goal: document the local workflow and capture evidence for the supported path.
 | 2026-11-08T23:24Z | Codex | Rechecked the authenticated preview after its brain was initialized | Engine 0.14.5 and spec 0.9 reported complete skill and scaffold. Matching lock and valid document passed. A tampered lock and incomplete document were rejected. Disposable scaffold produced 10 files. Installed conformance passed. |
 | 2026-11-21T07:54:30Z | Codex | DOCS-QS-01 owner README, guide, local command, and linked capture | Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0). | [Quick start and screenshot](../../../QUICKSTART.md#local-verification) · [captured output](../../../evidence/quickstart-cli.png) |
 | 2026-11-25T00:10Z | Claude Code | Carry SSSS 0.14.6, release 0.2.2 | `@gregiteen/ssss-cli` 0.14.6 was published (docs-only release). The plugin still pinned 0.14.5, so `total-recall update --all-brains` reported "Canonical SSSS package must match 0.14.5" for 72 roots. Pin and lockfile at 0.14.6, `npm run scaffold:refresh` (10 scaffold files, 11 skill files), version 0.2.2 in `package.json`, `package-lock.json` and `plugin.json`. `npm test`: 34 of 34 passed. |
+
+- 2026-12-01: Codex confirmed the global pin mismatch and recorded the owner-release procedure for RELEASE-02. Host application pins and production vault data are out of scope.

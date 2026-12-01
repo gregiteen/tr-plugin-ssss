@@ -160,3 +160,7 @@ The owner README is the explanation entry point. Its generated or previously mod
 The installed validation command was aimed at a synthetic asset. Scaffold repair and live mutation were outside this check.
 
 Disposition: preserve the observed boundary and publish it alongside the runnable quick start. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification) and [captured output](../../../evidence/quickstart-cli.png).
+
+## RELEASE-02 follow-up
+
+The shared install reported plugin 0.2.3 and expected engine 0.14.6 while its installed dependency was 0.14.7. The owner checkout already held an uncommitted dependency repin. Bundled install provenance does not identify the owner checkout for the engine release helper.

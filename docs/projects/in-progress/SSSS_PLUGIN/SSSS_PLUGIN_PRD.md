@@ -46,3 +46,7 @@ Validate, verify the lock, create a scaffold and run conformance through the aut
 ## DOCS-QS-01 — Quick-start acceptance
 
 Link the owner explanation to a repeatable first workflow and a useful next workflow. Describe prerequisites, output, and the boundary between local reads, writes, and provider use. The evidence must say which behavior was actually exercised. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+
+## RELEASE-02 requirement
+
+Carry the published engine patch in the shared plugin dependency pin, lockfile, and generated scaffold. The plugin status must verify the matching engine and managed assets. Host application dependency upgrades and production vault changes are outside this release.
