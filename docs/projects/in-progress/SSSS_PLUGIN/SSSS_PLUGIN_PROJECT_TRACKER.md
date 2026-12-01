@@ -63,7 +63,7 @@ Goal: document the local workflow and capture evidence for the supported path.
 
 - 2026-11-21 — `total-recall ssss validate --file asset.md --json`. Synthetic asset validated as ssss:asset with zero errors and warnings (exit 0).
 
-- [/] RELEASE-02. Carry the engine follow-up and verify the matching shared install.
+- [x] RELEASE-02. Carry the engine follow-up and verify the matching shared install.
 
 ## Action Log
 
@@ -101,3 +101,4 @@ Goal: document the local workflow and capture evidence for the supported path.
 | 2026-11-25T00:10Z | Claude Code | Carry SSSS 0.14.6, release 0.2.2 | `@gregiteen/ssss-cli` 0.14.6 was published (docs-only release). The plugin still pinned 0.14.5, so `total-recall update --all-brains` reported "Canonical SSSS package must match 0.14.5" for 72 roots. Pin and lockfile at 0.14.6, `npm run scaffold:refresh` (10 scaffold files, 11 skill files), version 0.2.2 in `package.json`, `package-lock.json` and `plugin.json`. `npm test`: 34 of 34 passed. |
 
 - 2026-12-01: Codex confirmed the global pin mismatch and recorded the owner-release procedure for RELEASE-02. Host application pins and production vault data are out of scope.
+- 2026-12-01T20:47Z — Codex verified the 0.2.4 release on owner `origin/main` at `2868d2ae23d9d5d5cc9cb726e570b930ad6c5491`. The manifest, lockfile and canonical scaffold carry SSSS 0.14.8. `npm test` exited 0 with 36 of 36 tests passing. The scoped release checker verified plugin 0.2.4 and engine 0.14.8 on the Mac mini, cloud node and MacBook. Independent `total-recall ssss status --scope global --json` checks exited 0 on all three with `ok: true`, 11 skill files and 10 scaffold files. `ssss repair --scope project` and a separate status check verified the local owner project's scaffold at the same version.
