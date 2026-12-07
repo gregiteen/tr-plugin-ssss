@@ -4,7 +4,18 @@
 > **Kanban State**: In Progress
 > **Author**: Codex
 > **Date**: 2026-11-05
-> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, new owner repository)
+> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, 2026-12-05 reassessment)
+
+## SSSS-P01 execution order
+
+1. Finish the source and baseline audit, then update the five project files in order. Land the documentation through the repository-approved path before editing source. The harness owns commits for this assignment. Confirm the documentation revision on the upstream branch before beginning implementation.
+2. In disposable global and project brains, exercise the supported lifecycle with the existing plugin and an older release. Trace the first writers of plugin provenance, the engine pin, the portable core and the managed scaffold through full and memory-only init, project provisioning, direct default/plugin/package updates, all-brain updates and automatic maintenance. Isolate the suspected consumer repin or dependency replacement after provisioning. Retain the existing exclusions and pinned portable source, and fix any reproduced drift at its writer.
+3. Use the owner's installation module for the source and installed payload checks. Cover absent manifest-declared skill and required engine and scaffold files, inventory corruption, engine/bundle version skew, unsafe paths and conflicting unmanaged files. Report the required paths in dry-run init, add component identity to doctor, and replace the core startup help probe with the generic required installation verdict.
+4. Verify clean global, project and memory-only init, prior-release upgrade, explicit missing-file failure, and preservation of authored wrappers, overlays and supported links through host entry points. Assert the package, engine, skill and scaffold identities after every writer, and confirm idempotent retry. Include owner cases and affected core host cases.
+5. On the Mac mini, run `npm test`, `npm run check:ssss-conformance`, the affected core suites and the configured gates in monitored background runs. Record commands, exact source identity, actual logs and exits. Produce real owner and core tarballs, compare the bundled owner copy and declared dependency pins, and verify installation from the archives in an isolated brain. Inspect the canonical verdict field wherever a validator can exit 0 on an invalid result.
+6. Record verification in the tracker, then land through review. When authorized, bump, publish, propagate and verify the coordinated release. Check global and project status and startup after rollout. Keep P02, P03 and later acceptance open pending their own evidence. Remove any temporary checkout or branch created for the assignment.
+
+## Original implementation sequence
 
 1. Implement the canonical capability and complete scaffold inventory. Test generated assets against the pinned upstream generator and exercise the generated project's conformance.
 2. Implement the installation module. Verify source closure, scope destinations, preserve overlays and atomically publish managed assets. Add explicit repair for missing managed files.

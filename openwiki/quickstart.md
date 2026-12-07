@@ -1,67 +1,42 @@
 ---
-type: integration
-title: OpenWiki Quickstart
-description: Learn how to navigate and use the OpenWiki to document software projects effectively. Includes essential commands and examples for writing, validating, and managing documentation.
-tags: [documentation, wiki, quickstart]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-17T11:23:33.533Z
-sources:
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-06T06:30:46.082Z" }
+title: SSSS Quickstart
+description: Validate a synthetic SSSS document and generate a standalone project through Total Recall.
+type: guide
+tags: [ssss, cli, quickstart]
 ---
 
-# OpenWiki Quickstart
+# SSSS Quickstart
 
-The OpenWiki provides a structured way to document software projects directly within the repository. Here's how to get started:
+Use a Total Recall installation with the SSSS plugin and its pinned engine. This source declares plugin `0.2.4` and engine `@gregiteen/ssss-cli@0.14.8`. In an initialized brain, `total-recall ssss status --json` reports the engine and specification versions and the installed skill and scaffold verdicts. [Package manifest](../package.json) · [Plugin manifest](../plugin.json) · [CLI handler](../cli.mjs)
 
-## Basic Usage
+## Validate a local document
 
-### Write a New Page
-Create a new Markdown file under `/openwiki/` with valid frontmatter. Example:
+In an empty disposable directory, create an SSSS asset and check it.
 
-```markdown
+```sh
+cat > asset.md <<'ASSET'
 ---
-type: concept
-title: OpenWiki Overview
-description: Guide to using the OpenWiki system for repository documentation
-tags: [documentation, wiki]
+type: asset
+name: sample
+title: Demo asset
+description: Synthetic validation fixture.
+timestamp: 2026-11-21T00:00:00Z
+mime_type: text/plain
+encoding: utf-8
 ---
-
-# OpenWiki Overview
-
-Content here...
+Example
+ASSET
+total-recall ssss validate --file ./asset.md --json
 ```
 
-### Validate Content
-Use the following commands to validate pages:
+A passing verdict reports `ok: true`, `valid: true`, and `type: "ssss:asset"`. The command reads the supplied document. This wiki uses its own page metadata. The validation command applies the SSSS document contract to the fixture. [Owner quick start and captured output](../docs/QUICKSTART.md#local-verification) · [Validator wrapper](../capability/index.mjs)
 
-```bash
-total-recall ssss validate --file /openwiki/quickstart.md --json
+## Generate a project
+
+```sh
+total-recall ssss scaffold --directory ./new-app --json
 ```
 
-### Scaffold New Pages
-Generate new page templates with:
+The command creates a standalone project and reports its directory, file inventory, and engine version. See the [scaffolding workflow](workflows/scaffolding.md) for destination rules and optional Total Recall wiring. [CLI handler](../cli.mjs) · [Scaffold implementation](../capability/index.mjs)
 
-```bash
-total-recall ssss scaffold --directory new-page --json
-```
-
-## Key Features
-
-- Structured frontmatter for better organization
-- Integrated validation system
-- Automatic scaffold generation
-- Centralized documentation repository
-
-## Best Practices
-
-1. Always validate new pages before committing
-2. Use meaningful tags for better searchability
-3. Keep documentation up-to-date with code changes
-4. Follow the frontmatter structure
-5. Link related pages using relative paths
-
-<!-- openwiki: broken internal link [/openwiki/architecture.md] link "/openwiki/architecture.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-For advanced usage and troubleshooting, refer to the [OpenWiki Architecture](/openwiki/architecture.md) page.
+The [wiki index](index.md) links to the architecture, workflows, and agent skill.

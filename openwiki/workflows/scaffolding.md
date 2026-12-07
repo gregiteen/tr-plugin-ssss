@@ -1,70 +1,20 @@
 ---
-type: workflow
 title: Scaffolding Workflow
-description: Detailed guide to generating and managing SSSS project scaffolds using the canonical toolkit
+description: Generate a standalone SSSS project with the canonical scaffolder and optional Total Recall wiring.
+type: guide
 tags: [ssss, scaffold, project-generation]
-sources:
-  - id: openwiki-source-c92c9cc8f2b690f4111cc8f0
-    resource: repo://runtime/installation.cjs
-  - id: openwiki-source-0f02475ab82f8d024c0027a1
-    resource: repo://runtime/project-scaffold.mjs
-generated: { by: "openwiki/0.7.3", at: "2026-11-08T04:03:23.249Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T22:16:53.492Z
 ---
 
 # Scaffolding Workflow
 
-The scaffolding workflow allows developers to generate complete SSSS projects using the canonical toolkit. It handles project setup, file generation, and validation.
+Run from the workspace that should contain the new project.
 
-## Workflow Steps
+```sh
+total-recall ssss scaffold --directory ./my-project --json
+```
 
-1. **Initialize Project**
-   - Use the `scaffold` command to create a new project:
-     ```bash
-     npx @gregiteen/ssss-cli new --directory ./my-project
-     ```
-   - This creates a fully functional project directory with all required files.
+`--directory` is required. The destination must be a child path inside the current working directory, with an existing parent that resolves within the workspace. The destination can be absent or an empty real directory. A file, symlink, or nonempty destination causes the command to fail. The CLI defaults to a Git-initialized scaffold, with Total Recall wiring disabled. Add `--with-total-recall` to enable that wiring and `--extension <name>` to pass an extension name to the generator. [CLI handler](../../cli.mjs) · [Host scaffold wrapper](../../runtime/project-scaffold.mjs) · [Portable generator](../../capability/index.mjs)
 
-2. **Validate Setup**
-   - Verify the scaffolding using the `repair` command:
-     ```bash
-     total-recall ssss repair --scope project --json
-     ```
-   - Check for missing or modified files.
+The capability runs the pinned engine's `new` command in a temporary sibling directory, using the destination basename as the project name by default. It checks for `test/ssss-conformance.test.mjs` before moving the project into place. The successful JSON response includes `ok`, `directory`, `files` (excluding `.git/` entries), `version`, and `checkedAt`. The manifest gate directs raw `npx @gregiteen/ssss-cli new` requests to this plugin command. [Portable generator](../../capability/index.mjs) · [CLI handler](../../cli.mjs) · [Plugin manifest](../../plugin.json)
 
-3. **Customize Project**
-   - Add extensions through the CLI:
-     ```bash
-     total-recall ssss scaffold --extension my-extension
-     ```
-   - Modify project files while maintaining core SSSS contracts.
-
-4. **Run Conformance Tests**
-   - Validate setup against the reference suite:
-     ```bash
-     total-recall ssss conformance --json
-     ```
-
-## Core Capabilities
-
-### Project Scaffolding
-The `scaffoldProject` function ([repo://runtime/project-scaffold.mjs](repo://runtime/project-scaffold.mjs#L1-L9)) handles:
-- Directory creation
-- File generation
-- Project validation
-
-### Installation Validation
-The installation module ([repo://runtime/installation.cjs](repo://runtime/installation.cjs#L1-L20)) ensures:
-- Correct file paths
-- Proper permissions
-- Version consistency
-
-## Best Practices
-- Always validate generated projects
-- Keep core files unchanged
-- Use extensions for customization
-- Regularly run conformance tests
-
-For more details, see the [Capability Module](../architecture/capability.md) and [Quickstart Guide](../quickstart.md).
+A generated project belongs to the caller. Use the [validation workflow](validation.md) to check documents and registry locks, and [managed installation](../architecture/installation.md) to inspect or repair the separate scaffold under the selected brain. [Capability contract](../../capability/BRICK.md) · [Installation runtime](../../runtime/installation.cjs)

@@ -4,15 +4,25 @@
 > **Kanban State**: In Progress
 > **Author**: Codex
 > **Date**: 2026-11-05
-> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, new owner repository)
+> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, 2026-12-05 reassessment)
 
 The canonical package is the sole authority for the skill, project generation, registry composition, document validation and conformance (S-R1–S-R4). A pinned generated scaffold inventory includes every file produced by the canonical generator, including dotfiles. Build and package checks compare the inventory to that generator. Template files live under the selected brain's `scaffolds/ssss/` and carry an integrity receipt. They are installation assets outside the live memory vault.
 
 The standalone capability exposes canonical scaffold generation and validation with explicit inputs. Total Recall's required-plugin host verifies the package and invokes a declared synchronous installation module from its trusted scaffold bundle. The module owns source completeness, managed template installation, skill updates and diagnostics. An existing skill wrapper stays in place. Managed core updates and scaffold publication use staging. Invalid, unmanaged or redirected paths fail before an asset replacement. The hook returns structured verdicts and is called for global and project brains by existing initialization and update paths. Startup and doctor run the inspect side. Scheduled skill maintenance remains an existing host lifecycle and delegates SSSS enrollment behavior to the owner.
 
-The CLI runs operations with typed arguments and distinct read/write effects. Validator output excludes document bodies. The lock verdict comes from the canonical registry implementation. Conformance runs the canonical executable with a bound, catches process failures and keeps its own evidence separate from installed-host or plugin-specific validation. The card uses the authenticated command bridge and selects the current repository by default. No persistent state beyond installed source artifacts and existing skill metadata is necessary.
+The CLI runs operations with typed arguments and distinct read/write effects. Validator output excludes document bodies. The lock verdict comes from the canonical registry implementation. Conformance runs the canonical executable with a bounded invocation and handles process failures. The native Home uses the authenticated command bridge and selects the current repository by default. Installation uses the artifacts and existing skill metadata.
 
-The plugin package pins the same SSSS release used by core. Core's memory engine remains directly bound to that package and its existing locked registry. The packed-source gate checks required owner artifacts and the canonical dependency. Private repository creation is independent of source push. Core's plugin creator chooses a single origin assignment before remote creation (S-R6).
+The plugin and core currently pin engine 0.14.8. Core's memory engine uses that package and its existing locked registry. Current source and inventory checks cover parts of the distribution. The packed-source gate must verify the required owner artifacts and pinned dependency together. Private repository creation is independent of source push. Core's plugin creator assigns one local origin before remote creation. P03 retains regression verification (S-R6).
+
+## Required installation boundary after the 2026-12-05 reassessment
+
+The host's list of 13 default plugins includes `ssss`. The generic loader uses a separate bootstrap-required ID constant and reads `runtime.modules.installation` from the installed manifest. Use the constant as explicit host policy if retained. A discovery-based replacement must fail when an expected manifest is absent. Host responsibilities are selecting and validating the trusted package, resolving shared and project locations, invoking the lifecycle, and surfacing returned verdicts. The owner provides payload inventory, scope-aware inspection, installation, repair and maintenance.
+
+Use the same hook contract for full and memory-only init, project provisioning and supported upgrades. Dry-run init needs a read-only description of the required artifacts and paths. Doctor and startup consume the owner report, including a per-component failure and provenance for plugin, engine, portable skill and scaffold. The named binary help probe in startup is residual host integration logic. Canonical memory and registry contracts stay in core.
+
+Owner bundle content and its manifest-declared wrapper ship with the owner. The engine package supplies the canonical installed skill and spec at the coupled release pin. The managed skill's portable core and the managed starter tree have separate identities. The wrapper and other authored skill overlays survive managed refresh. The scaffold receipt permits a verified managed transition and the documented recovery of the earlier updater rewrite. A valid project link to the shared skill stays linked.
+
+Dependency and plugin distribution must coordinate with required lifecycle checks when either changes the engine or owner source. Keep managed scaffold templates out of consumer updates. Verify writer ordering and the final scoped verdict. Synchronize the core bundle and lock from the verified owner release so a successful local link does not mask bundled drift.
 
 ## SSSS required installation and CLI acceptance — 2026-11-05
 

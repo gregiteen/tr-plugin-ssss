@@ -4,7 +4,7 @@
 > **Kanban State**: In Progress
 > **Author**: Codex
 > **Date**: 2026-11-05
-> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, new owner repository)
+> **Based on audit**: SSSS_PLUGIN_AUDIT.md (Complete, 2026-12-05 reassessment)
 
 ## Phase 0 — Audit
 
@@ -17,20 +17,28 @@
 - [ ] SSSS-P02 (S-003, S-007). Implement scoped scaffold, validation and diagnostics with affirmative and negative evidence.
 - [ ] SSSS-P03 (S-006). Repair duplicate origin handling in the core plugin creator and verify the behavior.
 
+### SSSS-P01 implementation gates
+
+- [/] Phase 2 of this assignment. Finish the five-file documentation update and verify its landing. The worker has a no-commit instruction. The harness owns committing and landing these files before Phase 3 source changes.
+- [ ] Verify the first writer and fix any confirmed drift in supported upgrade paths. Replace the SSSS-specific startup probe, expose the required payload in dry-run init, and add per-component doctor identity.
+- [ ] Verify a clean global, project and memory-only init and upgrade of a prior release. Prove an explicit failure for missing required files and preserve authored overlays and local skill wrappers through the host lifecycle.
+- [ ] Verify real owner/core archives and the isolated clean install. Compare the owner archive with the core bundle and run all affected gates. Record review, released identity and propagation when authorized.
+
 ## Phase 2 — Plugin surfaces
 
-- [ ] SSSS-P04 (S-005). Replace scaffold placeholders with a real capability, declared CLI and functional hand-authored card.
+- [/] SSSS-P04 (S-005). Verify the implemented capability, declared CLI and native Home against the current installed host.
 - [ ] SSSS-P05. Integrate the required package and sync the owner release payload.
 
 ## Phase 3 — Verification
 
 - [ ] Run owner suite, canonical conformance, affected core suites and configured gates on the Mini.
 - [ ] Prove clean package installation and upgrade, partial payload failure, overlay preservation and complete portable scaffold.
-- [ ] Verify CLI and card against actual host commands and record supported scope.
+- [ ] Verify CLI and native Home against actual host commands and record supported scope.
 
 ## Verification Log
 
 - Initial owner scaffold tests 3/3, core targeted baseline 26/26, canonical engine conformance exit 0. See audit §8 for scope.
+- 2026-12-05 Mac mini baseline at owner `0fc9f1da26e5f4020b63a76605b8bab70e1e6702`. `npm test` passed 36/36, and `npm run check:ssss-conformance` exited 0. The npm dry-run inventory had 24 files. The linked install passed global and project status with 11 skill and 10 scaffold files per scope. Current-source core suites, real tarballs and clean-install/upgrade acceptance remain open.
 
 ## SSSS required installation and CLI acceptance — 2026-11-05
 
@@ -41,16 +49,16 @@
 
 - [x] Failing tests for a stale, dangling, foreign, current and shared link, through both `update` and `repair`.
 - [x] Fix `runtime/installation.cjs`, version 0.1.2.
-- [ ] Ship in Total Recall 3.43.1 and verify the MacBook layout.
+- [ ] Ship in Total Recall 3.43.1 and verify the MacBook layout. Later release evidence shows MacBook health at plugin 0.2.4. The 3.43.1 rollout with the legacy link layout still lacks direct evidence.
 
 ## Native Home and SSSS UI blocks — 2026-11-08
 
-- [/] SH-01. Root `DESIGN.md` with frontmatter tokens and named components. Authored, not yet compiled by the host.
-- [/] SH-02. Native Home panel `ui/home.js`. Authored, not yet rendered.
-- [/] SH-03. Six operation blocks in `ui/chunks/`. Authored, not yet run through `plugin chunks validate`.
-- [/] SH-04. Manifest `ui.home`, `ui.design_tokens`, `home` element, `auth`; package `files`. Authored.
-- [/] SH-05. `test/ui-home.test.mjs`. Authored, not yet run.
-- [ ] SH-06. Mac mini verification and removal of the superseded `ui/DESIGN.md`.
+- [/] SH-01. Root `DESIGN.md` tokens and named components pass the owner contract test. Current host compilation is pending.
+- [/] SH-02. Native Home manifest and click/Enter tests pass. SH-09 records an earlier authenticated preview. Rendering the current release is pending.
+- [/] SH-03. Eight current blocks cover six operations and pass owner tests. SH-09 records earlier host coverage. Current host chunk validation is pending.
+- [/] SH-04. Current Home, design and Auth manifest contract passed owner tests and the dry-run inventory contained the declared files. Verify the current host and actual archive.
+- [x] SH-05. Mac mini `npm test` included the Home contract and interaction tests (36/36 total, exit 0).
+- [/] SH-06. The retired `ui/DESIGN.md` is absent. Current Mac mini host validator, coverage and rendered acceptance remain open.
 
 ## ✅ Phase 4: Quick-start walkthrough
 
@@ -81,13 +89,13 @@ Goal: document the local workflow and capture evidence for the supported path.
 - `2026-11-07T03:24Z` — Claude Opus 5.5, Mac mini. Greg approved 3.43.1. Audited the symlinked skill failure. See the 2026-11-06 audit section.
 - `2026-11-08` — Claude Opus 5.5, worktree `tr-plugin-ssss-sssschunks`, file tools only. Audited the host chunk, Home and design contracts and the six operations' output fields. Added Home documents for SH-01 to SH-06. Wrote `DESIGN.md`, `ui/home.js`, `ui/chunks/{status,repair,validate,registry,scaffold,conformance}.md` and `test/ui-home.test.mjs`. Edited `plugin.json` and `package.json`. No shell was available, so no test, validator or render has run. `ui/DESIGN.md` is superseded and still needs deletion. No commit, push, deploy, spending or credential use.
 
-## SH-07 · Legacy card retirement
+### SH-07 · Legacy card retirement
 
 - [x] Retire the old card and design and verify the existing Home and package.
 
 2026-11-08 · Codex · SH-07. All 31 owner tests, canonical scaffold parity, and 14 candidate manifest and Home checks passed. The offline package includes the Home, root design, managed assets, and all six operation blocks.
 
-## Installed workflow verification
+### Installed workflow verification
 
 - [x] SH-08. Restore click and keyboard actions and retain structured negative reports.
 - [x] SH-09. Add and verify dedicated diagnosis and registry preflight blocks.
@@ -102,3 +110,5 @@ Goal: document the local workflow and capture evidence for the supported path.
 
 - 2026-12-01: Codex confirmed the global pin mismatch and recorded the owner-release procedure for RELEASE-02. Host application pins and production vault data are out of scope.
 - 2026-12-01T20:47Z — Codex verified the 0.2.4 release on owner `origin/main` at `2868d2ae23d9d5d5cc9cb726e570b930ad6c5491`. The manifest, lockfile and canonical scaffold carry SSSS 0.14.8. `npm test` exited 0 with 36 of 36 tests passing. The scoped release checker verified plugin 0.2.4 and engine 0.14.8 on the Mac mini, cloud node and MacBook. Independent `total-recall ssss status --scope global --json` checks exited 0 on all three with `ok: true`, 11 skill files and 10 scaffold files. `ssss repair --scope project` and a separate status check verified the local owner project's scaffold at the same version.
+
+- 2026-12-05T13:30:10Z — Codex. Reconciled the five project documents against owner `0fc9f1da26e5f4020b63a76605b8bab70e1e6702` and read-only core `38299f4419e2554cffb7f460f9b4b845b8120f22` with existing working changes. Preflight returned `ready:true` and reported Skill Manager's unresolved `leases` import. The requested skill files loaded directly. The audit checker accepted SSSS_PLUGIN. On the Mac mini, `npm test` passed 36/36, `npm run check:ssss-conformance` exited 0, and `npm pack --dry-run --json --ignore-scripts` listed 24 files. Independent global and project status checks exited 0. Canonical registry verification returned `valid:false` with exit 0 for an invalid integrity value. The wrapper differs between the owner and core bundle. The [audit reassessment](SSSS_PLUGIN_AUDIT.md#2026-12-05-ssss-p01-reassessment) records commands, source identities and evidence limits. Documentation landing awaits the harness under the worker's no-commit instruction. Phase 3 has not started.

@@ -1,4 +1,15 @@
-# Files
+---
+title: SSSS Workflows
+description: Find the commands for scaffolding projects, validating SSSS inputs, and checking a plugin update.
+type: overview
+tags: [ssss, workflows, cli]
+---
 
-- [Scaffolding Workflow](scaffolding.md) - Detailed guide to generating and managing SSSS project scaffolds using the canonical toolkit
-- [Validation Workflow](validation.md) - Detailed process for validating SSSS documents and registries to ensure compliance with the canonical contract.
+# SSSS Workflows
+
+The CLI declares `repair` and `scaffold` as write operations. It declares `status`, `validate`, `registry`, and `conformance` as read operations. [Plugin manifest](../../plugin.json)
+
+- [Scaffolding](scaffolding.md) generates a standalone project.
+- [Validation](validation.md) checks a document or registry lock and explains reference conformance.
+- [Plugin maintenance](maintenance.md) covers engine pins, generated payloads, and repository gates.
+- [Managed installation](../architecture/installation.md) inspects and repairs the selected brain.
