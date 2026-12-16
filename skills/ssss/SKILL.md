@@ -1,7 +1,7 @@
 ---
 name: ssss
 description: "Canonical SSSS distribution, scaffolding and validation for Total Recall installations."
-version: 0.2.9
+version: 0.2.10
 repo_scoped: false
 ---
 
